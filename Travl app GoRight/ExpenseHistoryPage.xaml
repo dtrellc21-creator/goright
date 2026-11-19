@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns:local="clr-namespace:Travl_app_GoRight"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Travl_app_GoRight.ExpenseHistoryPage"
+    Title="Expense History">
+
+    <Grid Padding="20" RowDefinitions="Auto,*"
+          RowSpacing="15">
+
+        <Label
+            Text="Your Expenses"
+            FontSize="26"
+            FontAttributes="Bold" />
+
+        <CollectionView
+            Grid.Row="1"
+            ItemsSource="{Binding Expenses}">
+
+            <CollectionView.EmptyView>
+                <Label
+                    Text="No expenses added yet."
+                    HorizontalOptions="Center"
+                    Margin="10" />
+            </CollectionView.EmptyView>
+
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <local:ExpenseCardView />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Travl app GoRight.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Travl_app_GoRight.AddExpensePage"
+    Title="Add Expense">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="14">
+
+            <Label
+                Text="Add Travel Expense"
+                FontSize="26"
+                FontAttributes="Bold" />
+
+            <Label Text="Expense Name" />
+            <Entry
+                x:Name="ExpenseNameEntry"
+                Placeholder="Example: Train Ticket" />
+
+            <Label Text="Amount ($)" />
+            <Entry
+                x:Name="ExpenseAmountEntry"
+                Placeholder="0.00"
+                Keyboard="Numeric" />
+
+            <Label Text="Category" />
+            <Picker
+                x:Name="CategoryPicker"
+                Title="Choose a category">
+                <Picker.Items>
+                    <x:String>Food</x:String>
+                    <x:String>Transportation</x:String>
+                    <x:String>Hotel</x:String>
+                    <x:String>Entertainment</x:String>
+                    <x:String>Other</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label Text="Date" />
+            <DatePicker x:Name="ExpenseDatePicker" />
+
+            <Label Text="Notes (Optional)" />
+            <Editor
+                x:Name="NotesEditor"
+                Placeholder="Extra information"
+                HeightRequest="80" />
+
+            <Button
+                Text="Save Expense"
+                Clicked="OnSaveClicked"
+                BackgroundColor="#6941C6"
+                TextColor="White" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

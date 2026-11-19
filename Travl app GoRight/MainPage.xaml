@@ -1,0 +1,150 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage   
+    xmlns:local="clr-namespace:Travl_app_GoRight"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Travl_app_GoRight.MainPage"
+    Title="Home"
+    BackgroundColor="#F8F7FC">
+
+    <Grid Padding="16"
+          RowDefinitions="Auto,*"
+          RowSpacing="15">
+
+        <VerticalStackLayout Spacing="12">
+
+            <Label
+                Text="Travel Expense Tracker"
+                FontSize="25"
+                FontAttributes="Bold"
+                TextColor="#28213E" />
+
+            <Label
+                Text="Your travel spending overview"
+                FontSize="14"
+                TextColor="#666666" />
+
+          
+            <Border
+                BackgroundColor="#EDE8FF"
+                Stroke="#D8CDFB"
+                StrokeShape="RoundRectangle 15"
+                Padding="16">
+
+                <VerticalStackLayout Spacing="6">
+                    <Label
+                        Text="Total Travel Budget"
+                        TextColor="#54478C"
+                        FontSize="14" />
+
+                    <Label
+                        x:Name="BudgetAmountLabel"
+                        Text="$0.00"
+                        FontSize="30"
+                        FontAttributes="Bold"
+                        TextColor="#36236E" />
+                </VerticalStackLayout>
+            </Border>
+
+          
+            <Grid ColumnDefinitions="*,*"
+                  ColumnSpacing="10">
+
+                <Border
+                    Grid.Column="0"
+                    BackgroundColor="White"
+                    Stroke="#DDDDDD"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="14">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label
+                            Text="Total Spent"
+                            FontSize="14"
+                            TextColor="#666666" />
+
+                        <Label
+                            x:Name="SpentAmountLabel"
+                            Text="$0.00"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            TextColor="#D64545" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Column="1"
+                    BackgroundColor="White"
+                    Stroke="#DDDDDD"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="14">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label
+                            Text="Remaining"
+                            FontSize="14"
+                            TextColor="#666666" />
+
+                        <Label
+                            x:Name="RemainingAmountLabel"
+                            Text="$0.00"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            TextColor="#23834C" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+           
+            <ProgressBar
+                x:Name="DashboardProgressBar"
+                Progress="0"
+                ProgressColor="#6941C6"
+                HeightRequest="10" />
+
+            <Label
+                x:Name="BudgetStatusLabel"
+                Text="Your budget status"
+                FontSize="13"
+                TextColor="#666666" />
+
+            <Label
+                x:Name="ExpenseCountLabel"
+                Text="0 expenses recorded"
+                FontSize="14"
+                TextColor="#54478C" />
+
+            <Label
+                Text="Recent Expenses"
+                FontSize="22"
+                FontAttributes="Bold"
+                TextColor="#28213E" />
+
+        </VerticalStackLayout>
+
+       
+        <CollectionView
+            Grid.Row="1"
+            ItemsSource="{Binding RecentExpenses}">
+
+            <CollectionView.EmptyView>
+                <Label
+                    Text="No expenses yet. Use the Add Expense tab to get started."
+                    TextColor="#666666"
+                    HorizontalOptions="Center"
+                    Margin="10" />
+            </CollectionView.EmptyView>
+
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <local:ExpenseCardView />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

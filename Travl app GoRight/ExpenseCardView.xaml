@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Travl_app_GoRight.ExpenseCardView">
+
+    <Border
+        BackgroundColor="White"
+        Stroke="#DDDDDD"
+        StrokeShape="RoundRectangle 12"
+        Padding="14"
+        Margin="0,5">
+
+        <Grid ColumnDefinitions="*,Auto"
+              ColumnSpacing="10">
+
+            <VerticalStackLayout Spacing="5">
+
+                <Label
+                    Text="{Binding Name}"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    TextColor="#28213E" />
+
+                <Label
+                    Text="{Binding Category}"
+                    FontSize="14"
+                    TextColor="#666666" />
+
+                <Label
+                    Text="{Binding Date,
+                    StringFormat='{0:MM/dd/yyyy}'}"
+                    FontSize="12"
+                    TextColor="#888888" />
+
+            </VerticalStackLayout>
+
+            <Label
+                Grid.Column="1"
+                Text="{Binding Amount,
+                StringFormat='${0:F2}'}"
+                FontSize="18"
+                FontAttributes="Bold"
+                TextColor="#6941C6"
+                VerticalOptions="Center" />
+
+        </Grid>
+
+    </Border>
+
+</ContentView>

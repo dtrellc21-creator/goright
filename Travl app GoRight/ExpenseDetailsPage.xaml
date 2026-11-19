@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Travl_app_GoRight.ExpenseDetailsPage"
+    Title="Expense Details"
+    BackgroundColor="#F8F7FC">
+
+    <Grid Padding="16"
+          RowDefinitions="Auto,2*,3*"
+          RowSpacing="12">
+
+        <VerticalStackLayout Spacing="6">
+            <Label
+                Text="Expense Details"
+                FontSize="26"
+                FontAttributes="Bold"
+                TextColor="#28213E" />
+
+            <Label
+                Text="Select an expense to view or delete it."
+                TextColor="#666666" />
+        </VerticalStackLayout>
+
+        <!-- List of saved expenses -->
+        <CollectionView
+            x:Name="ExpenseList"
+            Grid.Row="1"
+            ItemsSource="{Binding Expenses}"
+            SelectionMode="Single"
+            SelectionChanged="OnExpenseSelected">
+
+            <CollectionView.EmptyView>
+                <Label
+                    Text="No expenses saved yet."
+                    HorizontalOptions="Center"
+                    TextColor="#666666" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border
+                        BackgroundColor="White"
+                        Stroke="#DDDDDD"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="12"
+                        Margin="0,4">
+
+                        <Grid ColumnDefinitions="*,Auto">
+
+                            <VerticalStackLayout Spacing="4">
+                                <Label
+                                    Text="{Binding Name}"
+                                    FontSize="17"
+                                    FontAttributes="Bold"
+                                    TextColor="#28213E" />
+
+                                <Label
+                                    Text="{Binding Category}"
+                                    FontSize="13"
+                                    TextColor="#666666" />
+                            </VerticalStackLayout>
+
+                            <Label
+                                Grid.Column="1"
+                                Text="{Binding Amount, StringFormat='${0:F2}'}"
+                                TextColor="#6941C6"
+                                FontAttributes="Bold"
+                                VerticalOptions="Center" />
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <!-- Selected expense information -->
+        <ScrollView Grid.Row="2">
+            <Border
+                BackgroundColor="White"
+                Stroke="#DDDDDD"
+                StrokeShape="RoundRectangle 15"
+                Padding="16">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        x:Name="PromptLabel"
+                        Text="Choose an expense above."
+                        TextColor="#666666" />
+
+                    <VerticalStackLayout
+                        x:Name="DetailsPanel"
+                        IsVisible="False"
+                        Spacing="10">
+
+                        <Label
+                            Text="Selected Expense"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="#28213E" />
+
+                        <Label
+                            x:Name="SelectedNameLabel"
+                            FontSize="22"
+                            FontAttributes="Bold"
+                            TextColor="#28213E" />
+
+                        <Label
+                            x:Name="SelectedAmountLabel"
+                            FontSize="24"
+                            FontAttributes="Bold"
+                            TextColor="#6941C6" />
+
+                        <Label x:Name="SelectedCategoryLabel" />
+
+                        <Label x:Name="SelectedDateLabel" />
+
+                        <Label
+                            x:Name="SelectedNotesLabel"
+                            LineBreakMode="WordWrap" />
+
+                        <Button
+                            Text="Delete Expense"
+                            Clicked="OnDeleteClicked"
+                            BackgroundColor="#D64545"
+                            TextColor="White"
+                            CornerRadius="10"
+                            HeightRequest="48" />
+
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Travl_app_GoRight.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Travl_app_GoRight"
+    Title="Travl_app_GoRight">
+
+
+    <TabBar>
+        <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}" />
+
+        <ShellContent
+        Title="Add Expense"
+        ContentTemplate="{DataTemplate local:AddExpensePage}" />
+
+        <ShellContent
+        Title="History"
+        ContentTemplate="{DataTemplate local:ExpenseHistoryPage}" />
+
+        <ShellContent
+        Title="Budget"
+        ContentTemplate="{DataTemplate local:BudgetTrackerPage}" />
+
+        <ShellContent
+        Title="Details"
+        ContentTemplate="{DataTemplate local:ExpenseDetailsPage}" />
+    </TabBar>
+
+
+</Shell>

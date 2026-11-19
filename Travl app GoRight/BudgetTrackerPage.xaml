@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Travl_app_GoRight.BudgetTrackerPage"
+    Title="Budget Tracker"
+    BackgroundColor="#F8F7FC">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="20">
+
+            <Label
+                Text="Travel Budget"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#28213E" />
+
+            <Label
+                Text="Keep track of your trip spending."
+                FontSize="15"
+                TextColor="#666666" />
+
+            
+            <Border
+                BackgroundColor="#EDE8FF"
+                Stroke="#D8CDFB"
+                StrokeShape="RoundRectangle 15"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="Total Budget"
+                        FontSize="16"
+                        TextColor="#54478C" />
+
+                    <Label
+                        x:Name="BudgetAmountLabel"
+                        Text="$0.00"
+                        FontSize="32"
+                        FontAttributes="Bold"
+                        TextColor="#36236E" />
+
+                </VerticalStackLayout>
+            </Border>
+
+   
+            <Border
+                BackgroundColor="White"
+                Stroke="#DDDDDD"
+                StrokeShape="RoundRectangle 15"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="Total Spent"
+                        FontSize="16" />
+
+                    <Label
+                        x:Name="SpentAmountLabel"
+                        Text="$0.00"
+                        FontSize="26"
+                        FontAttributes="Bold"
+                        TextColor="#D64545" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Border
+                BackgroundColor="White"
+                Stroke="#DDDDDD"
+                StrokeShape="RoundRectangle 15"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="Remaining Budget"
+                        FontSize="16" />
+
+                    <Label
+                        x:Name="RemainingAmountLabel"
+                        Text="$0.00"
+                        FontSize="26"
+                        FontAttributes="Bold"
+                        TextColor="#23834C" />
+
+                </VerticalStackLayout>
+            </Border>
+
+           
+            <Label
+                Text="Budget Used"
+                FontSize="18"
+                FontAttributes="Bold"
+                TextColor="#28213E" />
+
+            <ProgressBar
+                x:Name="BudgetProgressBar"
+                Progress="0"
+                ProgressColor="#6941C6"
+                HeightRequest="12" />
+
+            <Label
+                x:Name="BudgetStatusLabel"
+                Text="Set a budget to get started."
+                FontSize="14"
+                TextColor="#666666" />
+
+          
+            <Label
+                Text="Set Your Trip Budget"
+                FontSize="20"
+                FontAttributes="Bold"
+                TextColor="#28213E" />
+
+            <Entry
+                x:Name="BudgetEntry"
+                Placeholder="Enter your budget"
+                Keyboard="Numeric"
+                TextColor="#28213E"
+                BackgroundColor="White" />
+
+            <Button
+                Text="Save Budget"
+                Clicked="OnSaveBudgetClicked"
+                BackgroundColor="#6941C6"
+                TextColor="White"
+                CornerRadius="10"
+                HeightRequest="50" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
